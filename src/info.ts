@@ -1,3 +1,4 @@
+import { translationBody } from "./utils/translationBody";
 import { mapGoogleCode, LangCode } from "./utils/language";
 import request, { Endpoint } from "./utils/request";
 import * as parse from "./utils/parse";
@@ -19,9 +20,7 @@ export const getTranslationInfo = async (
     const parsedSource = mapGoogleCode(source);
     const parsedTarget = mapGoogleCode(target);
 
-    const reqData = JSON.stringify([[query, parsedSource, parsedTarget, true], [null]]);
-    const reqBoilerplate = JSON.stringify([[["MkEWBc", reqData, null, "generic"]]]);
-    const body = "f.req=" + encodeURIComponent(reqBoilerplate);
+    const body = translationBody(query, parsedSource, parsedTarget);
 
     return request(Endpoint.INFO)
         .with({ body })

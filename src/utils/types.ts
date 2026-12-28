@@ -89,7 +89,7 @@ type DataTarget = [ // target
             [
                 string, // text
                 null,
-                null,
+                boolean | null, // prepend a space
                 null,
                 [ // more
                     string,
